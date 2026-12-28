@@ -17,23 +17,20 @@ The publisher on PyPI uses these settings:
 | Workflow | publish.yml |
 | Environment | pypi |
 
-After setup, manually dispatch the **Publish existing release** workflow
-on main with the reviewed release tag and registry `pypi` in the
-[Actions tab](https://github.com/MohamedO6/pullflight/actions).
-
 ## npm
 
-Version 0.4.1 was published by hand. To publish another version the same way,
-download the npm archive from its GitHub release and run
-`npm publish pullflight-X.Y.Z.tgz --access public`. The account needs two-factor
-authentication, and a new version can take a few minutes to appear. A published
-version number cannot be reused.
+[npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) is linked with
+the same owner, repository and workflow, and environment `npm`. No token is stored.
+A new version can take a few minutes to appear.
 
-To publish from GitHub Actions instead, set up
-[npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) first.
-Configure the repository above, workflow `publish.yml`, environment `npm`,
-then manually dispatch with the tag and registry `npm`.
+## Publish a release
 
-The workflow downloads the already released artifacts. It does not rebuild
-or auto-publish on pushes. Confirm the package pages and test registry
-installation before promoting registry commands in README.
+1. Publish the GitHub release with its wheel, source distribution and npm archive.
+2. In the [Actions tab](https://github.com/MohamedO6/pullflight/actions), run
+   **Publish existing release** on main with the release tag, once with registry
+   `pypi` and once with `npm`.
+3. Install the new version from both registries in an empty folder and run
+   `pullflight --version`.
+
+The workflow publishes the files already in the release. It does not rebuild them and
+never runs on a push. A published version number cannot be reused.

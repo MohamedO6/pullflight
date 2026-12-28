@@ -36,7 +36,9 @@ Opening a PR is not the achievement. Landing it is.
 ## The workflow
 
 ### 1. Policy gate
-Read `CONTRIBUTING.md`, any `AI_POLICY` / code-of-conduct / new-contributor
+Start with `pullflight policy owner/repo`. It quotes the rules it finds with their
+file and line, so you can open just those files. "Unknown" is not permission.
+Then read `CONTRIBUTING.md`, any `AI_POLICY` / code-of-conduct / new-contributor
 rules, and recent PR closures to see how the policy is enforced in
 practice. Note CLA/DCO/attestation requirements up front so they are not
 discovered after the work is done. → `references/policy-gate.md`
